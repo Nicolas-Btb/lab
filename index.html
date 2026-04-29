@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>Geo Test PWA</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./assets/icon-192.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./assets/icon-192.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>Geo Test PWA</h1>
+        <p>Test rapide: install + geoloc + carte gratuite.</p>
+      </header>
+
+      <section class="card">
+        <h2>Compte local (demo)</h2>
+        <div class="auth-grid">
+          <input id="emailInput" type="email" placeholder="email@demo.com" />
+          <input id="passwordInput" type="password" placeholder="mot de passe" />
+        </div>
+        <div class="auth-actions">
+          <button id="signupBtn" class="secondary">Creer compte</button>
+          <button id="loginBtn" class="secondary">Se connecter</button>
+          <button id="logoutBtn" class="secondary" hidden>Se deconnecter</button>
+        </div>
+        <p id="authStatus">Session: non connecte.</p>
+      </section>
+
+      <section class="card">
+        <button id="installBtn" class="primary" hidden>Installer l'app</button>
+        <button id="locateBtn" class="secondary">Partager ma position</button>
+        <p id="status">Etat: en attente.</p>
+      </section>
+
+      <section class="card">
+        <div class="user-card">
+          <img src="./assets/fake-user.svg" alt="Photo utilisateur fictive" />
+          <div>
+            <strong>Utilisateur demo</strong>
+            <p>Photo fake pour mockup.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div id="map" aria-label="Carte de geolocalisation"></div>
+      </section>
+    </main>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
